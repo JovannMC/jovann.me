@@ -11,6 +11,16 @@
 	import Container from '$lib/components/Container.svelte';
 	import ResponsiveImage from '$lib/components/ResponsiveImage.svelte';
 
+	const date = new Date();
+	const birthDate = new Date(2008, 10, 27);
+	const age =
+		date.getFullYear() -
+		birthDate.getFullYear() -
+		(date.getMonth() < birthDate.getMonth() ||
+		(date.getMonth() === birthDate.getMonth() && date.getDate() < birthDate.getDate())
+			? 1
+			: 0);
+
 	onMount(() => {
 		const phrases = [
 			{ text: 'hates', deleteAfter: 150, typeAfter: 200 },
@@ -236,24 +246,24 @@
 <!-- About me Section -->
 <Container title="A little about me!">
 	<p class="text-center text-xl">
-		I'm a 17 year old from the Philippines (living abroad) that grew up with technology, gaming, and the internet at a
+		I'm a {age} year old from the Philippines (living abroad) that grew up with technology, gaming, and the internet at a
 		young age. I love learning new things, starting projects I never finish, and hanging out with friends (especially in
 		VR)!<br />
 		<br />
 		I do content creation, try to program stuff, and self-host random services on my "funny" project domain with a.. free
-		VPS from Oracle. I also have way too many VR full body trackers. Here are some of the "skills" I have in years active:
+		VPS from Oracle. I also have way too many (26) VR full body trackers. Here are some of the "skills" I have in order of "experience" (not really):
 	</p>
 	<div class="flex flex-col items-center justify-center lg:flex-row lg:gap-16">
 		<ResponsiveImage src="/images/jovann_hi.webp" width="22.25rem" aspectRatio="1:1" transparent={true} />
 		<div class="mt-6 text-center lg:mt-0 lg:text-left">
 			<ul class="flex list-inside list-disc flex-col gap-y-3 text-xl">
-				<li>17 years of life (via Earth)</li>
-				<li>4 years of content creation (video editing + bad thumbnails)</li>
-				<li>3 years of self-hosting services</li>
-				<span class="text-center font-bold lg:text-left">and</span>
-				<li>4 years of Java (via SpigotMC)</li>
-				<li>3 years of web development (svelte my beloved)</li>
-				<li>3 years of C# (via Unity)</li>
+				<li>{age} years of life (via Earth)</li>
+				<li>Content creation (video editing + bad thumbnails)</li>
+				<li>Web development (svelte my beloved)</li>
+				<li>Web development (svelte my beloved)</li>
+				<li>Homelabbing / self-hosting stuff</li>
+				<li>Java (via Minecraft plugins)</li>
+				<li>C# (via Unity)</li>
 			</ul>
 		</div>
 	</div>
