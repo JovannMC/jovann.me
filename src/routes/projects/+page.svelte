@@ -49,15 +49,6 @@
 		// 			fit: 'contain',
 		// 			fitPadding: 'p-12'
 		// 		},
-		// 		{
-		// 			title: 'FurryFlix',
-		// 			description: 'Yet another PeerTube instance with the funny domain - vid.femboyfurry.net',
-		// 			footer: 'Active',
-		// 			thumbnail: '/images/socials/peertube.svg',
-		// 			href: 'https://vid.femboyfurry.net',
-		// 			fit: 'contain',
-		// 			fitPadding: 'p-12'
-		// 		}
 		// 	]
 		// },
 		{

@@ -9,17 +9,24 @@
 			links: [
 				{
 					name: 'Email',
-					description: "Send me an email, if that's more your thing!",
+					description: "Send me an email, if that's more your thing! ..or send me spam",
 					footer: 'Click to email me!',
 					thumbnail: '/images/socials/email.svg',
 					href: 'mailto:hello@jovann.me'
 				},
 				{
 					name: 'Discord',
-					description: 'Join my Discord server and find me there!',
+					description: 'Join my Discord server to find me and others there!',
 					footer: 'Click to join!',
 					thumbnail: '/images/socials/discord.svg',
 					href: 'https://discord.com/invite/fPrjXeN9fe'
+				},
+				{
+					name: 'Signal',
+					description: 'Add me on Signal and "accidentally" add me to your secret group chat!',
+					footer: 'Click to add me!',
+					thumbnail: '/images/socials/signal.svg',
+					href: 'https://signal.me/#eu/UqAlnUnQDDdU4dYLs1plnuNYdjiJ0Hd_nvQ5O56yD2k5oPzktihEm4XHlLDYoJXR'
 				},
 				{
 					name: 'Matrix',
@@ -94,13 +101,6 @@
 					thumbnail: '/images/socials/twitch.svg',
 					href: 'https://twitch.tv/JovannMC'
 				},
-				{
-					name: 'PeerTube',
-					description: 'Subscribe to me on the fediverse (for video-sharing)!',
-					footer: 'Click to subscribe!',
-					thumbnail: '/images/socials/peertube.svg',
-					href: 'https://vid.femboyfurry.net/c/jovannmc'
-				}
 			]
 		}
 	];

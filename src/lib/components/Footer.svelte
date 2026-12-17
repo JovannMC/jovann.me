@@ -26,11 +26,6 @@
 		{ name: 'YouTube', src: '/images/socials/youtube.svg', href: 'https://youtube.com/@JovannMC' },
 		{ name: 'Vanillo', src: '/images/socials/vanillo.svg', href: 'https://vanillo.tv/u/JovannMC' },
 		{ name: 'Twitch', src: '/images/socials/twitch.svg', href: 'https://twitch.tv/JovannMC' },
-		{
-			name: 'PeerTube',
-			src: '/images/socials/peertube.svg',
-			href: 'https://vid.femboyfurry.net/c/jovannmc'
-		},
 		{ name: 'Ko-fi', src: '/images/socials/ko-fi.svg', href: 'https://ko-fi.com/JovannMC' }
 	];
 
