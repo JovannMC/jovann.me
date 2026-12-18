@@ -1,4 +1,4 @@
-import sqlite3 from 'sqlite3';
+import Database from 'better-sqlite3';
 import crypto from 'crypto';
 import fs from 'fs';
 import path from 'path';
@@ -12,6 +12,10 @@ interface ViewsRow {
 	count: number;
 }
 
+interface TokenRow {
+	token: string;
+}
+
 const dbPath = process.env.DB_PATH || path.join(process.cwd(), 'data', 'views.db');
 const dbDir = path.dirname(dbPath);
 
@@ -19,30 +23,59 @@ if (!fs.existsSync(dbDir)) {
 	fs.mkdirSync(dbDir, { recursive: true });
 }
 
-const db = new sqlite3.Database(dbPath, (err: Error | null) => {
-	if (err) console.error(`error initializing database: ${err.message}`);
-});
+// back up the existing database before migrations
+if (fs.existsSync(dbPath)) {
+	const stamp = new Date().toISOString().replace(/[:.]/g, '-');
+	const backupDir = path.join(dbDir, 'backups');
+	if (!fs.existsSync(backupDir)) fs.mkdirSync(backupDir, { recursive: true });
+	const backupPath = path.join(backupDir, `views-${stamp}.db`);
+	try {
+		// copy wal/shm sidecars too so the backup captures uncheckpointed data
+		for (const ext of ['-wal', '-shm']) {
+			if (fs.existsSync(dbPath + ext)) fs.copyFileSync(dbPath + ext, backupPath + ext);
+		}
+		fs.copyFileSync(dbPath, backupPath);
+		// prune old backups, keep the newest 10
+		const backups = fs
+			.readdirSync(backupDir)
+			.filter((f) => f.startsWith('views-') && f.endsWith('.db'))
+			.sort()
+			.reverse();
+		for (const old of backups.slice(10)) {
+			fs.rmSync(path.join(backupDir, old), { force: true });
+			fs.rmSync(path.join(backupDir, old + '-wal'), { force: true });
+			fs.rmSync(path.join(backupDir, old + '-shm'), { force: true });
+		}
+	} catch (err) {
+		console.error('error backing up database before migration:', err);
+	}
+}
 
-db.configure('busyTimeout', 5000);
+const db = new Database(dbPath);
+db.pragma('busy_timeout = 5000');
+db.pragma('journal_mode = WAL');
 
-db.serialize(() => {
-	db.run(`
-    CREATE TABLE IF NOT EXISTS views (
-        slug TEXT PRIMARY KEY,
-        count INTEGER NOT NULL DEFAULT 0,
-        updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
-    )
-`);
-	db.run(`
-    CREATE TABLE IF NOT EXISTS view_tokens (
-        token TEXT PRIMARY KEY,
-        slug TEXT NOT NULL,
-        created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
-    )
-`);
-	// clean old tokens on startup (older than 1 hour)
-	db.run("DELETE FROM view_tokens WHERE created_at < datetime('now', '-1 hour')");
+const createTables = db.transaction(() => {
+	db.exec(`
+        CREATE TABLE IF NOT EXISTS views (
+            slug TEXT PRIMARY KEY,
+            count INTEGER NOT NULL DEFAULT 0,
+            updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+        )
+    `);
+	db.exec(`
+        CREATE TABLE IF NOT EXISTS view_tokens (
+            token TEXT PRIMARY KEY,
+            slug TEXT NOT NULL,
+            created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+        )
+    `);
+	db.exec('CREATE INDEX IF NOT EXISTS idx_view_tokens_created_at ON view_tokens (created_at)');
 });
+createTables();
+
+// clean old tokens on startup (older than 1 hour)
+db.prepare("DELETE FROM view_tokens WHERE created_at < datetime('now', '-1 hour')").run();
 
 function generateToken(slug: string, clientId: string): string {
 	const now = new Date();
@@ -54,53 +87,26 @@ function generateToken(slug: string, clientId: string): string {
 export async function incrementView(slug: string, clientId: string): Promise<number> {
 	const token = generateToken(slug, clientId);
 
-	return new Promise((resolve, reject) => {
-		// check if token already exists
-		db.get(
-			'SELECT token FROM view_tokens WHERE token = ?',
-			[token],
-			(err: Error | null, row: { token: string } | undefined) => {
-				if (err) return reject(err);
+	const increment = db.transaction(() => {
+		const existing = db.prepare('SELECT token FROM view_tokens WHERE token = ?').get(token) as TokenRow | undefined;
 
-				if (row) {
-					// if token exists, do not increment
-					db.get('SELECT count FROM views WHERE slug = ?', [slug], (err: Error | null, row: ViewRow | undefined) => {
-						if (err) return reject(err);
-						resolve(row?.count ?? 0);
-					});
-				} else {
-					// if token does not exist, increment and store token
-					db.run(
-						'INSERT INTO views (slug, count) VALUES (?, 1) ON CONFLICT(slug) DO UPDATE SET count = count + 1, updated_at = CURRENT_TIMESTAMP',
-						[slug],
-						function (err: Error | null) {
-							if (err) return reject(err);
-							db.run('INSERT INTO view_tokens (token, slug) VALUES (?, ?)', [token, slug], (err: Error | null) => {
-								if (err) console.error('Error storing token:', err);
-							});
-							db.get(
-								'SELECT count FROM views WHERE slug = ?',
-								[slug],
-								(err: Error | null, row: ViewRow | undefined) => {
-									if (err) return reject(err);
-									resolve(row?.count ?? 0);
-								}
-							);
-						}
-					);
-				}
-			}
-		);
+		if (existing) return;
+
+		db.prepare(
+			'INSERT INTO views (slug, count) VALUES (?, 1) ON CONFLICT(slug) DO UPDATE SET count = count + 1, updated_at = CURRENT_TIMESTAMP'
+		).run(slug);
+		db.prepare('INSERT INTO view_tokens (token, slug) VALUES (?, ?)').run(token, slug);
 	});
+
+	increment();
+
+	const row = db.prepare('SELECT count FROM views WHERE slug = ?').get(slug) as ViewRow | undefined;
+	return row?.count ?? 0;
 }
 
 export async function getView(slug: string): Promise<number> {
-	return new Promise((resolve, reject) => {
-		db.get('SELECT count FROM views WHERE slug = ?', [slug], (err: Error | null, row: ViewRow | undefined) => {
-			if (err) return reject(err);
-			resolve(row?.count ?? 0);
-		});
-	});
+	const row = db.prepare('SELECT count FROM views WHERE slug = ?').get(slug) as ViewRow | undefined;
+	return row?.count ?? 0;
 }
 
 export async function getViews(slugs: string[]): Promise<Record<string, number>> {
@@ -108,17 +114,12 @@ export async function getViews(slugs: string[]): Promise<Record<string, number>>
 	const limited = slugs.slice(0, 999);
 	const placeholders = Array.from({ length: limited.length }, () => '?').join(',');
 
-	return new Promise((resolve, reject) => {
-		db.all(
-			`SELECT slug, count FROM views WHERE slug IN (${placeholders})`,
-			limited,
-			(err: Error | null, rows: ViewsRow[]) => {
-				if (err) return reject(err);
-				const map: Record<string, number> = {};
-				for (const slug of limited) map[slug] = 0;
-				for (const row of rows) map[row.slug] = row.count;
-				resolve(map);
-			}
-		);
-	});
+	const rows = db
+		.prepare(`SELECT slug, count FROM views WHERE slug IN (${placeholders})`)
+		.all(...limited) as ViewsRow[];
+
+	const map: Record<string, number> = {};
+	for (const slug of limited) map[slug] = 0;
+	for (const row of rows) map[row.slug] = row.count;
+	return map;
 }
