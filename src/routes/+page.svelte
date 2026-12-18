@@ -1,15 +1,15 @@
 <script lang="ts">
-	import Seo from '$lib/components/Seo.svelte';
+	import Seo from '#lib/components/Seo.svelte';
 	import { Splide, SplideSlide, type Options } from '@splidejs/svelte-splide';
 	// @ts-expect-error - this is css whar (docs say to do this shut up ts - https://splidejs.com/integration/svelte-splide/)
 	import '@splidejs/svelte-splide/css';
 	import { onMount } from 'svelte';
 	import TypeIt from 'typeit';
 
-	import ActionButton from '$lib/components/ActionButton.svelte';
-	import Card from '$lib/components/Card.svelte';
-	import Container from '$lib/components/Container.svelte';
-	import ResponsiveImage from '$lib/components/ResponsiveImage.svelte';
+	import ActionButton from '#lib/components/ActionButton.svelte';
+	import Card from '#lib/components/Card.svelte';
+	import Container from '#lib/components/Container.svelte';
+	import ResponsiveImage from '#lib/components/ResponsiveImage.svelte';
 
 	const date = new Date();
 	const birthDate = new Date(2008, 10, 27);
@@ -213,10 +213,7 @@
 	];
 </script>
 
-<Seo
-	title="Home"
-	keywords="JovannMC, personal website, portfolio, software developer, content creator, programming"
-/>
+<Seo title="Home" keywords="JovannMC, personal website, portfolio, software developer, content creator, programming" />
 
 <section class="content">
 	<div class="flex flex-col items-center justify-center" style="min-height: calc(100vh - var(--navbar-height));">
@@ -226,10 +223,10 @@
 				I'm <b>Maya</b>, better known online as <b>JovannMC</b>. I'm just another person that
 				<span class="font-bold" id="typewriter"></span>.
 				<!-- No JS -->
-				<noscript
-					><del>hates</del> loves <b>technology</b>, creates <b>content</b>, hangs out with friends, and sucks at
-					<b>programming</b>.</noscript
-				>
+				<noscript>
+					<del>hates</del> loves <b>technology</b>, creates <b>content</b>, hangs out with friends, and sucks at
+					<b>programming</b>.
+				</noscript>
 			</p>
 		</div>
 	</div>
@@ -247,11 +244,12 @@
 <Container title="A little about me!">
 	<p class="text-center text-xl">
 		I'm a {age} year old from the Philippines (living abroad) that grew up with technology, gaming, and the internet at a
-		young age. I love learning new things, starting projects I never finish, and hanging out with friends (especially in
-		VR)!<br />
+		young age. I love learning new things, starting projects I never finish, and hanging out with friends (especially in VR)!<br
+		/>
 		<br />
 		I do content creation, try to program stuff, and self-host random services on my "funny" project domain with a.. free
-		VPS from Oracle. I also have way too many (26) VR full body trackers. Here are some of the "skills" I have in order of "experience" (not really):
+		VPS from Oracle. I also have way too many (26) VR full body trackers. Here are some of the "skills" I have in order of
+		"experience" (not really):
 	</p>
 	<div class="flex flex-col items-center justify-center lg:flex-row lg:gap-16">
 		<ResponsiveImage src="/images/jovann_hi.webp" width="22.25rem" aspectRatio="1:1" transparent={true} />

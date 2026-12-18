@@ -27,7 +27,6 @@
 	let computedWidth = $state('');
 	let computedHeight = $state('');
 	let paddingTop = $state(100); // 1:1
-	let imageLoaded = $state(false);
 
 	onMount(() => {
 		const img = new Image();
@@ -67,7 +66,6 @@
 
 			computedWidth = finalWidth;
 			computedHeight = finalHeight;
-			imageLoaded = true;
 
 			console.log(`ResponsiveImage: width=${finalWidth}, height=${finalHeight}, ratio=${finalRatio}`);
 		};

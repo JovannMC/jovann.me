@@ -4,35 +4,34 @@
 	import { slide } from 'svelte/transition';
 	import '../app.css';
 
-	import Footer from '$lib/components/Footer.svelte';
+	import Footer from '#lib/components/Footer.svelte';
 	import { quintOut } from 'svelte/easing';
-	import { duration, fade, fly, goingLeft } from '$lib/utils/animation';
+	import { duration, fade, fly, goingLeft } from '#lib/utils/animation.ts';
 	import { page } from '$app/state';
 
 	let { children } = $props();
 
 	const items = [
 		{
-			name: "Home",
-			url: "/",
-			activeMatch: (pathname: string) => pathname === "/",
+			name: 'Home',
+			url: '/',
+			activeMatch: (pathname: string) => pathname === '/'
 		},
 		{
-			name: "Blog",
-			url: "/blog",
-			activeMatch: (pathname: string) =>
-				pathname === "/blog" || pathname === "/blog/",
+			name: 'Blog',
+			url: '/blog',
+			activeMatch: (pathname: string) => pathname === '/blog' || pathname === '/blog/'
 		},
 		{
-			name: "Contact",
-			url: "/contact",
-			activeMatch: (pathname: string) => pathname.startsWith("/contact"),
+			name: 'Contact',
+			url: '/contact',
+			activeMatch: (pathname: string) => pathname.startsWith('/contact')
 		},
 		{
-			name: "Projects",
-			url: "/projects",
-			activeMatch: (pathname: string) => pathname.startsWith("/projects"),
-		},
+			name: 'Projects',
+			url: '/projects',
+			activeMatch: (pathname: string) => pathname.startsWith('/projects')
+		}
 	];
 
 	let menuOpen = $state(false);
@@ -42,18 +41,14 @@
 	}
 
 	beforeNavigate((e) => {
-		const oldIndex = items.findIndex((i) =>
-			i.activeMatch(e.from?.url.pathname || ""),
-		);
-		const newIndex = items.findIndex((i) =>
-			i.activeMatch(e.to?.url.pathname || ""),
-		);
+		const oldIndex = items.findIndex((i) => i.activeMatch(e.from?.url.pathname || ''));
+		const newIndex = items.findIndex((i) => i.activeMatch(e.to?.url.pathname || ''));
 		if (newIndex < oldIndex) {
 			goingLeft.set(true);
-			console.log("going left");
+			console.log('going left');
 		} else {
 			goingLeft.set(false);
-			console.log("going right");
+			console.log('going right');
 		}
 	});
 
@@ -79,7 +74,7 @@
 	<header class="bg-surface-900 fixed top-0 right-0 left-0 z-50 shadow-lg">
 		<!-- App Bar -->
 		<AppBar>
-			{#snippet lead()}
+			<AppBar.Lead>
 				<!-- Hamburger menu -->
 				<button class="mr-4 h-8 w-8 cursor-pointer md:hidden" onclick={toggleMenu} aria-label="Navigation bar menu">
 					<svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -88,20 +83,22 @@
 				</button>
 				<!-- Wordmark -->
 				<a href="/"><img class="h-9" src="/images/jovannmc_white_wordmark.png" alt="JovannMC wordmark logo" /></a>
-			{/snippet}
-			{#snippet trail()}
+			</AppBar.Lead>
+			<AppBar.Trail>
 				<div class="hidden items-center gap-8 md:flex">
 					{#each items as item (item.name)}
 						<a
 							href={item.url}
-							class="{item.activeMatch(page.url.pathname) ? 'font-bold' : ''} {item.name === 'Projects' ? 'btn rounded-full text-sm' : ''}"
+							class="{item.activeMatch(page.url.pathname) ? 'font-bold' : ''} {item.name === 'Projects'
+								? 'btn rounded-full text-sm'
+								: ''}"
 							data-sveltekit-preload-data="hover"
 						>
 							{item.name}
 						</a>
 					{/each}
 				</div>
-			{/snippet}
+			</AppBar.Trail>
 		</AppBar>
 	</header>
 
@@ -113,7 +110,9 @@
 					{#each items as item (item.name)}
 						<a
 							href={item.url}
-							class="block w-full py-2 text-center {item.activeMatch(page.url.pathname) ? 'font-bold' : ''} {item.name === 'Projects' ? 'btn mb-2 rounded-full' : ''}"
+							class="block w-full py-2 text-center {item.activeMatch(page.url.pathname)
+								? 'font-bold'
+								: ''} {item.name === 'Projects' ? 'btn mb-2 rounded-full' : ''}"
 							data-sveltekit-preload-data="tap"
 						>
 							{item.name}
@@ -125,39 +124,39 @@
 	</div>
 
 	<!-- Main content -->
-	<main id="page" class="container mx-auto mt-(--navbar-height) flex-1 grid grid-rows-1 grid-cols-1 h-full">
+	<main id="page" class="container mx-auto mt-(--navbar-height) grid h-full flex-1 grid-cols-1 grid-rows-1">
 		{#key page.url.pathname}
-		<div
-			class="row-start-1 col-start-1"
-			in:fly={{
-				x: $goingLeft ? -window.innerWidth : window.innerWidth,
-				duration,
-				easing: quintOut,
-				delay: 25,
-			}}
-			out:fly={{
-				x: $goingLeft ? window.innerWidth : -window.innerWidth,
-				duration,
-				easing: quintOut,
-			}}
-		>
 			<div
-				class="flex flex-col"
-				in:fade={{
+				class="col-start-1 row-start-1"
+				in:fly={{
+					x: $goingLeft ? -window.innerWidth : window.innerWidth,
 					duration,
 					easing: quintOut,
-					delay: 100,
+					delay: 25
 				}}
-				out:fade={{
+				out:fly={{
+					x: $goingLeft ? window.innerWidth : -window.innerWidth,
 					duration,
-					easing: quintOut,
-					delay: 200,
+					easing: quintOut
 				}}
 			>
-				{@render children()}
+				<div
+					class="flex flex-col"
+					in:fade={{
+						duration,
+						easing: quintOut,
+						delay: 100
+					}}
+					out:fade={{
+						duration,
+						easing: quintOut,
+						delay: 200
+					}}
+				>
+					{@render children()}
+				</div>
 			</div>
-		</div>
-	{/key}
+		{/key}
 	</main>
 
 	<!-- Footer -->
@@ -165,7 +164,6 @@
 		<Footer />
 	</footer>
 </div>
-
 
 <style>
 	:root {

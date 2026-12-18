@@ -1,7 +1,7 @@
 ---
-title: "blog example"
-date: "2025-12-09"
-description: "hi yes, this is just to show off the blog formatting"
+title: 'blog example'
+date: '2025-12-09'
+description: 'hi yes, this is just to show off the blog formatting'
 published: true
 ---
 
@@ -35,7 +35,7 @@ function hello(name: String) {
 	console.log(`Hello ${name}`);
 }
 
-hello("World");
+hello('World');
 ```
 
 ```python

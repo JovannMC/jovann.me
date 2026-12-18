@@ -1,7 +1,7 @@
 <script lang="ts">
-	import Container from '$lib/components/Container.svelte';
-	import HorizontalCard from '$lib/components/HorizontalCard.svelte';
-	import Seo from '$lib/components/Seo.svelte';
+	import Container from '#lib/components/Container.svelte';
+	import HorizontalCard from '#lib/components/HorizontalCard.svelte';
+	import Seo from '#lib/components/Seo.svelte';
 
 	let socialCategories = [
 		{
@@ -100,7 +100,7 @@
 					footer: 'Click to follow!',
 					thumbnail: '/images/socials/twitch.svg',
 					href: 'https://twitch.tv/JovannMC'
-				},
+				}
 			]
 		}
 	];

@@ -43,8 +43,10 @@
 					Hey, thanks for scrolling to the end of the page. The site is <a
 						href="https://github.com/JovannMC/jovann.me"
 						target="_blank"
-						class="text-blue-400">open source</a
-					>, maybe check it out?
+						class="text-blue-400"
+					>
+						open source
+					</a>, maybe check it out?
 				</p>
 			</div>
 
@@ -62,7 +64,6 @@
 						<li>
 							<a href="https://github.com/SlimeVR/" class="hover:underline" target="_blank">SlimeVR</a>
 						</li>
-						
 					</ul>
 				</div>
 			</div>
@@ -73,7 +74,7 @@
 					<h3 class="mb-4 font-bold lg:mb-2">Find me</h3>
 					<!-- First row of icons -->
 					<div class="mb-4 flex justify-end gap-6 lg:mb-2 lg:gap-4">
-						{#each firstRowLinks as { name, src, href }}
+						{#each firstRowLinks as { name, src, href }, i (i)}
 							<a class="social-link h-8 w-8 lg:h-7 lg:w-7" {href} rel="me" target="_blank">
 								<img class="h-8 w-8 lg:h-7 lg:w-7" {src} alt={name} />
 							</a>
@@ -81,7 +82,7 @@
 					</div>
 					<!-- Second row of icons -->
 					<div class="flex justify-end gap-6 lg:gap-4">
-						{#each secondRowLinks as { name, src, href }}
+						{#each secondRowLinks as { name, src, href }, i (i)}
 							<a class="social-link h-8 w-8 lg:h-7 lg:w-7" {href} rel="me" target="_blank">
 								<img class="h-8 w-8 lg:h-7 lg:w-7" {src} alt={name} />
 							</a>

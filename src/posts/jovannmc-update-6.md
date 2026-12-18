@@ -1,7 +1,7 @@
 ---
-title: "JovannMC Update #6"
-date: "2025-12-30"
-description: "update #6.. at 17? come on, you know you want to say it."
+title: 'JovannMC Update #6'
+date: '2025-12-30'
+description: 'update #6.. at 17? come on, you know you want to say it.'
 published: true
 ---
 

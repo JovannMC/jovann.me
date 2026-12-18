@@ -1,7 +1,7 @@
 <script lang="ts">
-	import Container from '$lib/components/Container.svelte';
-	import Seo from '$lib/components/Seo.svelte';
-	import { formatCount } from '$lib/utils/posts.js';
+	import Container from '#lib/components/Container.svelte';
+	import Seo from '#lib/components/Seo.svelte';
+	import { formatCount } from '#lib/utils/posts.js';
 	import { onDestroy, onMount, tick } from 'svelte';
 
 	let { data } = $props();
@@ -31,8 +31,8 @@
 		]);
 
 		// only count view after a short delay to filter out bounces
-		await new Promise(resolve => setTimeout(resolve, 2500));
-		
+		await new Promise((resolve) => setTimeout(resolve, 2500));
+
 		try {
 			const clientId = getClientId();
 			const res = await fetch(`/api/views/${data.post.slug}`, {
@@ -52,7 +52,7 @@
 		const articleEl = document.querySelector('article.prose');
 		if (articleEl) {
 			const imgs = Array.from(articleEl.querySelectorAll('img')) as HTMLImageElement[];
-			imgs.forEach(img => {
+			imgs.forEach((img) => {
 				if (img.closest('figure')) return; // already wrapped
 				const parent = img.parentElement;
 				const alt = img.getAttribute('alt') || '';
@@ -105,25 +105,25 @@
 	description={data.post.description || `JovannMC's Blog - ${data.post.title}`}
 	keywords={`JovannMC, blog, ${data.post.title}`}
 	jsonLd={{
-		"@context": "https://schema.org",
-		"@type": "BlogPosting",
-		"headline": data.post.title,
-		"description": data.post.description || `JovannMC's Blog - ${data.post.title}`,
-		"url": `https://jovann.me/blog/${data.post.slug}`,
-		"datePublished": data.post.date,
-		"author": {
-			"@type": "Person",
-			"name": "JovannMC",
-			"url": "https://jovann.me"
+		'@context': 'https://schema.org',
+		'@type': 'BlogPosting',
+		headline: data.post.title,
+		description: data.post.description || `JovannMC's Blog - ${data.post.title}`,
+		url: `https://jovann.me/blog/${data.post.slug}`,
+		datePublished: data.post.date,
+		author: {
+			'@type': 'Person',
+			name: 'JovannMC',
+			url: 'https://jovann.me'
 		},
-		"publisher": {
-			"@type": "Person",
-			"name": "JovannMC",
-			"url": "https://jovann.me"
+		publisher: {
+			'@type': 'Person',
+			name: 'JovannMC',
+			url: 'https://jovann.me'
 		},
-		"mainEntityOfPage": {
-			"@type": "WebPage",
-			"@id": `https://jovann.me/blog/${data.post.slug}`
+		mainEntityOfPage: {
+			'@type': 'WebPage',
+			'@id': `https://jovann.me/blog/${data.post.slug}`
 		}
 	}}
 />
@@ -133,18 +133,18 @@
 		<a href="/blog" class="text-surface-50 hover:text-surface-100 transition-colors">← Back to Blog</a>
 		<div class="flex flex-col gap-3">
 			<h2 class="text-3xl font-bold md:text-4xl">{data.post.title}</h2>
-					{#if data.post.description}
-			<p class="text-surface-50 text-lg">{data.post.description}</p>
-		{/if}
-		<div class="flex flex-wrap items-center justify-between text-surface-100 mt-2 text-sm">
-			{#if data.post.date}
-				<p>{new Date(data.post.date).toLocaleDateString()}</p>
+			{#if data.post.description}
+				<p class="text-surface-50 text-lg">{data.post.description}</p>
 			{/if}
-			<p>Views: {formatCount(viewCount)}</p>
-		</div>
+			<div class="text-surface-100 mt-2 flex flex-wrap items-center justify-between text-sm">
+				{#if data.post.date}
+					<p>{new Date(data.post.date).toLocaleDateString()}</p>
+				{/if}
+				<p>Views: {formatCount(viewCount)}</p>
+			</div>
 		</div>
 
-		<article class="prose bg-surface-900 border-2 border-surface-300 rounded-lg p-4 md:p-6 -mx-4 md:mx-0">
+		<article class="prose bg-surface-900 border-surface-300 -mx-4 rounded-lg border-2 p-4 md:mx-0 md:p-6">
 			<data.post.component />
 		</article>
 	</div>
@@ -161,12 +161,12 @@
 	.prose :global(h4) {
 		font-weight: 700;
 		margin-bottom: 1rem;
-        padding-bottom: 0.5rem;
+		padding-bottom: 0.5rem;
 		line-height: 1.25;
 		position: relative;
 		scroll-margin-top: 3rem;
 	}
-	
+
 	.prose :global(h1 a),
 	.prose :global(h2 a),
 	.prose :global(h3 a),
@@ -174,44 +174,44 @@
 		color: inherit !important;
 		text-decoration: none !important;
 	}
-	
+
 	.prose :global(h1 a:hover),
 	.prose :global(h2 a:hover),
 	.prose :global(h3 a:hover),
 	.prose :global(h4 a:hover) {
 		color: var(--color-surface-200) !important;
 	}
-	
+
 	.prose :global(h1) {
 		font-size: 2rem;
 		border-bottom: 2px solid white;
 	}
-	
+
 	.prose :global(h2) {
 		font-size: 1.5rem;
 		border-bottom: 2px solid white;
 	}
-	
+
 	.prose :global(h3) {
 		font-size: 1.25rem;
 		border-bottom: 2px solid white;
 	}
-	
+
 	.prose :global(p) {
 		margin-bottom: 1.5rem;
 		line-height: 1.75;
 	}
-	
+
 	.prose :global(a) {
 		color: var(--color-blue-400);
 		text-decoration: underline;
 		transition: color 0.2s;
 	}
-	
+
 	.prose :global(a:hover) {
 		color: var(--color-blue-500);
 	}
-	
+
 	.prose :global(img) {
 		border-radius: 8px;
 		margin: 1.5rem auto;
@@ -239,7 +239,7 @@
 		font-style: italic;
 		line-height: 1.2;
 	}
-	
+
 	.prose :global(pre) {
 		border-radius: 8px;
 		padding: 1rem;
@@ -248,19 +248,19 @@
 		font-size: 0.875rem;
 		line-height: 1.5;
 	}
-	
+
 	.prose :global(code) {
 		font-family: 'Courier New', monospace;
 	}
-	
+
 	.prose :global(p code) {
 		background: #24292e;
 		padding: 0.2rem 0.4rem;
 		border-radius: 4px;
 		font-size: 0.875em;
-		color: #F97583;
+		color: #f97583;
 	}
-	
+
 	.prose :global(blockquote) {
 		border-left: 4px solid var(--color-surface-200);
 		padding-left: 1rem;
@@ -268,15 +268,15 @@
 		color: var(--color-surface-100);
 		margin: 1.5rem 0;
 	}
-	
-    .prose :global(ul) {
+
+	.prose :global(ul) {
 		margin: 1.25rem 0;
 		padding-left: 2rem;
 		color: rgb(var(--color-surface-300));
 		list-style-type: disc;
 		list-style-position: outside;
 	}
-	
+
 	.prose :global(ol) {
 		margin: 1.25rem 0;
 		padding-left: 2rem;
@@ -289,7 +289,7 @@
 	.prose :global(li ol) {
 		margin: 0.5rem 0;
 	}
-	
+
 	.prose :global(li) {
 		margin-bottom: 0.5rem;
 		display: list-item;
@@ -300,14 +300,14 @@
 		border-collapse: collapse;
 		margin: 1.5rem 0;
 	}
-	
+
 	.prose :global(th),
 	.prose :global(td) {
 		border: 1px solid white;
 		padding: 0.75rem;
 		text-align: left;
 	}
-	
+
 	.prose :global(th) {
 		background: var(--color-surface-300);
 		font-weight: 600;

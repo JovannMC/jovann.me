@@ -24,15 +24,13 @@
 		ogType = 'website',
 		themeColor = '#dddddd',
 		noIndex = false,
-		jsonLd,
+		jsonLd
 	}: Props = $props();
 
 	const fullTitle = $derived(title === 'jovann.me' ? title : `${title} | jovann.me`);
 	const currentUrl = $derived(`https://jovann.me${page.url.pathname}`);
 
-	const jsonLdString = $derived(
-		jsonLd ? JSON.stringify(jsonLd, null, 2) : null
-	);
+	const jsonLdString = $derived(jsonLd ? JSON.stringify(jsonLd, null, 2) : null);
 </script>
 
 <svelte:head>
@@ -59,6 +57,7 @@
 	<meta name="twitter:image" content={ogImage} />
 
 	{#if jsonLdString}
+		<!-- eslint-disable-next-line svelte/no-at-html-tags -->
 		{@html `<script type="application/ld+json">${jsonLdString}</script>`}
 	{/if}
 </svelte:head>
