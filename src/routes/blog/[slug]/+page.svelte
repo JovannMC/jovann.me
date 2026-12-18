@@ -235,7 +235,7 @@
 
 	.prose :global(figcaption.prose-image-caption) {
 		font-size: 0.9rem;
-		color: rgb(var(--color-surface-400));
+		color: var(--color-surface-400);
 		font-style: italic;
 		line-height: 1.2;
 	}
@@ -272,7 +272,7 @@
 	.prose :global(ul) {
 		margin: 1.25rem 0;
 		padding-left: 2rem;
-		color: rgb(var(--color-surface-300));
+		color: var(--color-surface-300);
 		list-style-type: disc;
 		list-style-position: outside;
 	}
@@ -280,7 +280,7 @@
 	.prose :global(ol) {
 		margin: 1.25rem 0;
 		padding-left: 2rem;
-		color: rgb(var(--color-surface-300));
+		color: var(--color-surface-300);
 		list-style-type: decimal;
 		list-style-position: outside;
 	}

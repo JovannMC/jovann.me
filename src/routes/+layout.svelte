@@ -1,6 +1,5 @@
 <script lang="ts">
 	import { afterNavigate, beforeNavigate } from '$app/navigation';
-	import { AppBar } from '@skeletonlabs/skeleton-svelte';
 	import { slide } from 'svelte/transition';
 	import '../app.css';
 
@@ -73,33 +72,33 @@
 <div class="main flex min-h-screen flex-col">
 	<header class="bg-surface-900 fixed top-0 right-0 left-0 z-50 shadow-lg">
 		<!-- App Bar -->
-		<AppBar>
-			<AppBar.Lead>
-				<!-- Hamburger menu -->
-				<button class="mr-4 h-8 w-8 cursor-pointer md:hidden" onclick={toggleMenu} aria-label="Navigation bar menu">
-					<svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-						<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
-					</svg>
-				</button>
-				<!-- Wordmark -->
-				<a href="/"><img class="h-9" src="/images/jovannmc_white_wordmark.png" alt="JovannMC wordmark logo" /></a>
-			</AppBar.Lead>
-			<AppBar.Trail>
-				<div class="hidden items-center gap-8 md:flex">
+		<div class="flex flex-col gap-4 p-4">
+			<div class="flex items-center justify-between gap-4">
+				<nav class="flex items-center gap-4">
+					<!-- Hamburger menu -->
+					<button class="mr-4 h-8 w-8 cursor-pointer md:hidden" onclick={toggleMenu} aria-label="Navigation bar menu">
+						<svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+						</svg>
+					</button>
+					<!-- Wordmark -->
+					<a href="/"><img class="h-9" src="/images/jovannmc_white_wordmark.png" alt="JovannMC wordmark logo" /></a>
+				</nav>
+				<nav class="hidden items-center gap-8 md:flex">
 					{#each items as item (item.name)}
 						<a
 							href={item.url}
 							class="{item.activeMatch(page.url.pathname) ? 'font-bold' : ''} {item.name === 'Projects'
-								? 'btn rounded-full text-sm'
+								? 'border-success-600 rounded-full border-2 px-4 py-1 text-sm transition-[filter] hover:brightness-75'
 								: ''}"
 							data-sveltekit-preload-data="hover"
 						>
 							{item.name}
 						</a>
 					{/each}
-				</div>
-			</AppBar.Trail>
-		</AppBar>
+				</nav>
+			</div>
+		</div>
 	</header>
 
 	<!-- Hamburger menu contents -->
@@ -112,7 +111,7 @@
 							href={item.url}
 							class="block w-full py-2 text-center {item.activeMatch(page.url.pathname)
 								? 'font-bold'
-								: ''} {item.name === 'Projects' ? 'btn mb-2 rounded-full' : ''}"
+								: ''} {item.name === 'Projects' ? 'border-success-600 mb-2 rounded-full border-2 px-4 py-1' : ''}"
 							data-sveltekit-preload-data="tap"
 						>
 							{item.name}

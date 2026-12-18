@@ -1,17 +1,14 @@
 @import 'tailwindcss';
 
-@import '@skeletonlabs/skeleton';
 @import './theme.css';
-
-@source '../node_modules/@skeletonlabs/skeleton-svelte/dist';
 
 :root {
 	color-scheme: dark;
 }
 
 body {
-	background-color: var(--color-root-bg-dark);
-	color: var(--typo-base--color-dark);
+	background-color: var(--color-surface-950);
+	color: var(--color-surface-50);
 }
 
 @font-face {
@@ -22,4 +19,38 @@ body {
 
 .btn {
 	@apply border-success-600 border-2;
+}
+
+@utility btn {
+	display: inline-flex;
+	flex-direction: row;
+	align-items: center;
+	justify-content: center;
+	gap: 0.5rem;
+	border-radius: 0.25rem;
+	text-decoration-line: none;
+	white-space: nowrap;
+	font-size: var(--text-base);
+	line-height: var(--text-base--line-height);
+	padding-block: 0.25rem;
+	padding-inline: 1rem;
+	transition-property: all;
+	transition-timing-function: var(--default-transition-timing-function);
+	transition-duration: var(--default-transition-duration);
+
+	&:not(:disabled) {
+		&:hover {
+			filter: brightness(125%);
+			@variant dark {
+				filter: brightness(75%);
+			}
+		}
+	}
+}
+
+@utility btn-lg {
+	font-size: var(--text-xl);
+	line-height: var(--text-xl--line-height);
+	padding-block: 0.5rem;
+	padding-inline: 1.25rem;
 }

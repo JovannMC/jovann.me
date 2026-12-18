@@ -62,7 +62,7 @@
 	</p>
 
 	{#if data.posts.length === 0}
-		<p class="text-surface-400 text-center">No posts yet. Check back soon!</p>
+		<p class="text-surface-200 text-center">No posts yet. Check back soon!</p>
 	{:else}
 		<div class="grid grid-cols-1 gap-8 md:grid-cols-2">
 			{#each data.posts as post, i (post.slug)}
