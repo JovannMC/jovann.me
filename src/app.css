@@ -6,15 +6,16 @@
 	color-scheme: dark;
 }
 
-body {
-	background-color: var(--color-surface-950);
-	color: var(--color-surface-50);
-}
-
 @font-face {
 	font-family: 'Quicksand';
 	src: url('/fonts/Quicksand.ttf');
 	font-display: swap;
+}
+
+body {
+	background-color: var(--color-surface-950);
+	color: var(--color-surface-50);
+	font-family: 'Quicksand', sans-serif;
 }
 
 .btn {
