@@ -16,6 +16,9 @@ interface TokenRow {
 	token: string;
 }
 
+const SCHEMA_VERSION = 1;
+const TOKEN_PRUNE_INTERVAL_MS = 5 * 60 * 1000;
+
 const dbPath = process.env.DB_PATH || path.join(process.cwd(), 'data', 'views.db');
 const dbDir = path.dirname(dbPath);
 
@@ -23,19 +26,18 @@ if (!fs.existsSync(dbDir)) {
 	fs.mkdirSync(dbDir, { recursive: true });
 }
 
-// back up the existing database before migrations
-if (fs.existsSync(dbPath)) {
+const dbExists = fs.existsSync(dbPath);
+const db = new Database(dbPath);
+db.pragma('busy_timeout = 5000');
+db.pragma('journal_mode = WAL');
+
+function backupDatabase() {
 	const stamp = new Date().toISOString().replace(/[:.]/g, '-');
 	const backupDir = path.join(dbDir, 'backups');
-	if (!fs.existsSync(backupDir)) fs.mkdirSync(backupDir, { recursive: true });
 	const backupPath = path.join(backupDir, `views-${stamp}.db`);
 	try {
-		// copy wal/shm sidecars too so the backup captures uncheckpointed data
-		for (const ext of ['-wal', '-shm']) {
-			if (fs.existsSync(dbPath + ext)) fs.copyFileSync(dbPath + ext, backupPath + ext);
-		}
-		fs.copyFileSync(dbPath, backupPath);
-		// prune old backups, keep the newest 10
+		fs.mkdirSync(backupDir, { recursive: true });
+		db.prepare('VACUUM INTO ?').run(backupPath);
 		const backups = fs
 			.readdirSync(backupDir)
 			.filter((f) => f.startsWith('views-') && f.endsWith('.db'))
@@ -43,39 +45,51 @@ if (fs.existsSync(dbPath)) {
 			.reverse();
 		for (const old of backups.slice(10)) {
 			fs.rmSync(path.join(backupDir, old), { force: true });
-			fs.rmSync(path.join(backupDir, old + '-wal'), { force: true });
-			fs.rmSync(path.join(backupDir, old + '-shm'), { force: true });
 		}
 	} catch (err) {
 		console.error('error backing up database before migration:', err);
 	}
 }
 
-const db = new Database(dbPath);
-db.pragma('busy_timeout = 5000');
-db.pragma('journal_mode = WAL');
+function migrate() {
+	const version = db.pragma('user_version', { simple: true }) as number;
+	if (version >= SCHEMA_VERSION) return;
 
-const createTables = db.transaction(() => {
-	db.exec(`
-        CREATE TABLE IF NOT EXISTS views (
-            slug TEXT PRIMARY KEY,
-            count INTEGER NOT NULL DEFAULT 0,
-            updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
-        )
-    `);
-	db.exec(`
-        CREATE TABLE IF NOT EXISTS view_tokens (
-            token TEXT PRIMARY KEY,
-            slug TEXT NOT NULL,
-            created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
-        )
-    `);
-	db.exec('CREATE INDEX IF NOT EXISTS idx_view_tokens_created_at ON view_tokens (created_at)');
-});
-createTables();
+	if (dbExists) backupDatabase();
 
-// clean old tokens on startup (older than 1 hour)
-db.prepare("DELETE FROM view_tokens WHERE created_at < datetime('now', '-1 hour')").run();
+	const migrateTx = db.transaction(() => {
+		db.exec(`
+            CREATE TABLE IF NOT EXISTS views (
+                slug TEXT PRIMARY KEY,
+                count INTEGER NOT NULL DEFAULT 0,
+                updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+            )
+        `);
+		db.exec(`
+            CREATE TABLE IF NOT EXISTS view_tokens (
+                token TEXT PRIMARY KEY,
+                slug TEXT NOT NULL,
+                created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+            )
+        `);
+		db.exec('CREATE INDEX IF NOT EXISTS idx_view_tokens_created_at ON view_tokens (created_at)');
+		db.pragma(`user_version = ${SCHEMA_VERSION}`);
+	});
+	migrateTx();
+}
+
+migrate();
+
+let lastTokenPrune = 0;
+
+function pruneExpiredTokens(force = false) {
+	const now = Date.now();
+	if (!force && now - lastTokenPrune < TOKEN_PRUNE_INTERVAL_MS) return;
+	lastTokenPrune = now;
+	db.prepare("DELETE FROM view_tokens WHERE created_at < datetime('now', '-1 hour')").run();
+}
+
+pruneExpiredTokens(true);
 
 function generateToken(slug: string, clientId: string): string {
 	const now = new Date();
@@ -84,7 +98,9 @@ function generateToken(slug: string, clientId: string): string {
 	return hash;
 }
 
-export async function incrementView(slug: string, clientId: string): Promise<number> {
+export function incrementView(slug: string, clientId: string): number {
+	pruneExpiredTokens();
+
 	const token = generateToken(slug, clientId);
 
 	const increment = db.transaction(() => {
@@ -104,12 +120,12 @@ export async function incrementView(slug: string, clientId: string): Promise<num
 	return row?.count ?? 0;
 }
 
-export async function getView(slug: string): Promise<number> {
+export function getView(slug: string): number {
 	const row = db.prepare('SELECT count FROM views WHERE slug = ?').get(slug) as ViewRow | undefined;
 	return row?.count ?? 0;
 }
 
-export async function getViews(slugs: string[]): Promise<Record<string, number>> {
+export function getViews(slugs: string[]): Record<string, number> {
 	if (slugs.length === 0) return {};
 	const limited = slugs.slice(0, 999);
 	const placeholders = Array.from({ length: limited.length }, () => '?').join(',');

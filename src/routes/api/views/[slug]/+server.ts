@@ -5,11 +5,11 @@ import { publishedSlugs } from 'virtual:published-posts';
 
 const MAX_CLIENT_ID_LENGTH = 256;
 
-export async function GET({ params }) {
+export function GET({ params }) {
 	const slug = params.slug;
 	if (!slug || !isValidSlug(slug)) return json({ error: 'invalid slug' }, { status: 400 });
 	if (!publishedSlugs.includes(slug)) return json({ error: 'post not found' }, { status: 404 });
-	const count = await getView(slug);
+	const count = getView(slug);
 	return json({ count });
 }
 
@@ -33,6 +33,6 @@ export async function POST({ params, request }) {
 		);
 	}
 
-	const count = await incrementView(slug, clientId);
+	const count = incrementView(slug, clientId);
 	return json({ count });
 }
