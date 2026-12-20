@@ -1,11 +1,12 @@
 <script lang="ts">
 	import { afterNavigate, beforeNavigate } from '$app/navigation';
-	import { slide } from 'svelte/transition';
+	import { fade, fly, slide } from 'svelte/transition';
+	import { onMount } from 'svelte';
 	import '../app.css';
 
 	import Footer from '#lib/components/Footer.svelte';
 	import { quintOut } from 'svelte/easing';
-	import { duration, fade, fly, goingLeft } from '#lib/utils/animation.ts';
+	import { duration, goingLeft } from '#lib/utils/animation.ts';
 	import { page } from '$app/state';
 
 	let { children } = $props();
@@ -34,6 +35,16 @@
 	];
 
 	let menuOpen = $state(false);
+	let viewportWidth = $state(0);
+
+	onMount(() => {
+		const updateViewportWidth = () => {
+			viewportWidth = document.documentElement.clientWidth;
+		};
+		updateViewportWidth();
+		window.addEventListener('resize', updateViewportWidth);
+		return () => window.removeEventListener('resize', updateViewportWidth);
+	});
 
 	function toggleMenu() {
 		menuOpen = !menuOpen;
@@ -42,13 +53,7 @@
 	beforeNavigate((e) => {
 		const oldIndex = items.findIndex((i) => i.activeMatch(e.from?.url.pathname || ''));
 		const newIndex = items.findIndex((i) => i.activeMatch(e.to?.url.pathname || ''));
-		if (newIndex < oldIndex) {
-			goingLeft.set(true);
-			console.log('going left');
-		} else {
-			goingLeft.set(false);
-			console.log('going right');
-		}
+		goingLeft.set(newIndex < oldIndex);
 	});
 
 	afterNavigate(() => {
@@ -128,13 +133,13 @@
 			<div
 				class="col-start-1 row-start-1"
 				in:fly={{
-					x: $goingLeft ? -window.innerWidth : window.innerWidth,
+					x: $goingLeft ? -viewportWidth : viewportWidth,
 					duration,
 					easing: quintOut,
 					delay: 25
 				}}
 				out:fly={{
-					x: $goingLeft ? window.innerWidth : -window.innerWidth,
+					x: $goingLeft ? viewportWidth : -viewportWidth,
 					duration,
 					easing: quintOut
 				}}

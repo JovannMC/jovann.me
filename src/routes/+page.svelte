@@ -258,10 +258,10 @@
 				<li>{age} years of life (via Earth)</li>
 				<li>Content creation (video editing + bad thumbnails)</li>
 				<li>Web development (svelte my beloved)</li>
-				<li>Web development (svelte my beloved)</li>
 				<li>Homelabbing / self-hosting stuff</li>
 				<li>Java (via Minecraft plugins)</li>
 				<li>C# (via Unity)</li>
+				<li>..and sometimes "larping" cybersecurity / reverse engineering</li>
 			</ul>
 		</div>
 	</div>
