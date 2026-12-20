@@ -3,7 +3,7 @@
 </script>
 
 {#if href}
-	<a {href} rel="me" target="_blank">
+	<a {href} target="_blank" rel="noopener noreferrer">
 		<div class="card hoverable bg-surface-900 overflow-hidden rounded-lg shadow-md">
 			{@render children?.()}
 		</div>

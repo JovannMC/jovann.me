@@ -43,6 +43,7 @@
 					Hey, thanks for scrolling to the end of the page. The site is <a
 						href="https://github.com/JovannMC/jovann.me"
 						target="_blank"
+						rel="noopener noreferrer"
 						class="text-blue-400"
 					>
 						open source
@@ -56,13 +57,22 @@
 					<h3 class="mb-2 font-bold">Cool links</h3>
 					<ul class="flex flex-row justify-center gap-6 lg:flex-col lg:gap-1">
 						<li>
-							<a href="https://vert.sh" class="hover:underline" target="_blank">VERT.sh</a>
+							<a href="https://vert.sh" class="hover:underline" target="_blank" rel="noopener noreferrer">VERT.sh</a>
 						</li>
 						<li>
-							<a href="https://github.com/OCSYT/SlimeTora" class="hover:underline" target="_blank">SlimeTora</a>
+							<a
+								href="https://github.com/OCSYT/SlimeTora"
+								class="hover:underline"
+								target="_blank"
+								rel="noopener noreferrer"
+							>
+								SlimeTora
+							</a>
 						</li>
 						<li>
-							<a href="https://github.com/SlimeVR/" class="hover:underline" target="_blank">SlimeVR</a>
+							<a href="https://github.com/SlimeVR/" class="hover:underline" target="_blank" rel="noopener noreferrer">
+								SlimeVR
+							</a>
 						</li>
 					</ul>
 				</div>
@@ -75,7 +85,7 @@
 					<!-- First row of icons -->
 					<div class="mb-4 flex justify-end gap-6 lg:mb-2 lg:gap-4">
 						{#each firstRowLinks as { name, src, href }, i (i)}
-							<a class="social-link h-8 w-8 lg:h-7 lg:w-7" {href} rel="me" target="_blank">
+							<a class="social-link h-8 w-8 lg:h-7 lg:w-7" {href} rel="me noopener noreferrer" target="_blank">
 								<img class="h-8 w-8 lg:h-7 lg:w-7" {src} alt={name} />
 							</a>
 						{/each}
@@ -83,7 +93,7 @@
 					<!-- Second row of icons -->
 					<div class="flex justify-end gap-6 lg:gap-4">
 						{#each secondRowLinks as { name, src, href }, i (i)}
-							<a class="social-link h-8 w-8 lg:h-7 lg:w-7" {href} rel="me" target="_blank">
+							<a class="social-link h-8 w-8 lg:h-7 lg:w-7" {href} rel="me noopener noreferrer" target="_blank">
 								<img class="h-8 w-8 lg:h-7 lg:w-7" {src} alt={name} />
 							</a>
 						{/each}

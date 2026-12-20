@@ -6,7 +6,7 @@
 	<a
 		class="horizontal-card hoverable bg-surface-900 flex overflow-hidden rounded-lg shadow-md"
 		{href}
-		rel="me"
+		rel="noopener noreferrer"
 		target="_blank"
 	>
 		{@render children?.()}

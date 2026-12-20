@@ -9,7 +9,7 @@
 </script>
 
 <div class="mt-8 text-center">
-	<a class={`btn btn-lg bg-secondary-900 mt-4 rounded-full text-lg font-semibold ${additionalClasses}`} {href} rel="me">
+	<a class={`btn btn-lg bg-secondary-900 mt-4 rounded-full text-lg font-semibold ${additionalClasses}`} {href}>
 		{text}
 	</a>
 </div>

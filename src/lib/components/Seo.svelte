@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { building } from '$app/env';
 	import { page } from '$app/state';
 
 	interface Props {
@@ -20,17 +21,19 @@
 		keywords = 'JovannMC, portfolio, website, software development, programming, blog',
 		ogTitle,
 		ogDescription,
-		ogImage = 'https://jovann.me/images/jovannmc_white.png',
+		ogImage = 'https://jovann.me/images/og-image.png',
 		ogType = 'website',
-		themeColor = '#dddddd',
+		themeColor = '#222222',
 		noIndex = false,
 		jsonLd
 	}: Props = $props();
 
 	const fullTitle = $derived(title === 'jovann.me' ? title : `${title} | jovann.me`);
-	const currentUrl = $derived(`https://jovann.me${page.url.pathname}`);
+	const currentUrl = $derived(
+		building ? `https://jovann.me${page.url.pathname}` : `${page.url.origin}${page.url.pathname}`
+	);
 
-	const jsonLdString = $derived(jsonLd ? JSON.stringify(jsonLd, null, 2) : null);
+	const jsonLdString = $derived(jsonLd ? JSON.stringify(jsonLd, null, 2).replace(/</g, '\\u003c') : null);
 </script>
 
 <svelte:head>
