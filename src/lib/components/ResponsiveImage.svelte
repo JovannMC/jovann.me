@@ -1,111 +1,50 @@
 <script lang="ts">
-	import { onMount } from 'svelte';
-
 	interface Props {
 		src: string;
-		// Width and height take rem units
+		// Width and height accept CSS length values
 		width?: string;
 		height?: string;
 		aspectRatio?: string;
 		transparent?: boolean;
 		loading?: boolean;
 		hoverEffect?: boolean;
+		alt?: string;
 	}
 
 	let {
 		src = '',
-		width = $bindable(''),
-		height = $bindable(''),
-		aspectRatio = $bindable(''),
+		width = '',
+		height = '',
+		aspectRatio = '',
 		transparent = false,
 		loading = false,
-		hoverEffect = false
+		hoverEffect = false,
+		alt = ''
 	}: Props = $props();
 
-	// Simplified state variables
-	let element: Element | undefined = $state();
-	let computedWidth = $state('');
-	let computedHeight = $state('');
-	let paddingTop = $state(100); // 1:1
-
-	onMount(() => {
-		const img = new Image();
-
-		img.onload = () => {
-			const naturalRatio = img.naturalWidth / img.naturalHeight;
-
-			let finalRatio = naturalRatio;
-			if (aspectRatio) {
-				const [width, height] = aspectRatio.split(':').map(Number);
-				if (width && height) finalRatio = width / height;
-			}
-
-			paddingTop = 100 / finalRatio;
-
-			let containerWidth = '';
-			let containerHeight = '';
-			if (width === '' && height === '' && element) {
-				const parent = element.parentNode as HTMLElement;
-				if (parent) {
-					containerWidth = `${parent.offsetWidth}px`;
-					containerHeight = `${parent.offsetHeight}px`;
-				}
-			}
-
-			let finalWidth = width || containerWidth || '10rem'; // default size
-			let finalHeight = height || containerHeight || '';
-
-			// if only one dimension is provided, calculate the other based on aspect ratio
-			if (finalWidth && !finalHeight) {
-				const widthValue = parseFloat(finalWidth);
-				finalHeight = `${widthValue / finalRatio}rem`;
-			} else if (!finalWidth && finalHeight) {
-				const heightValue = parseFloat(finalHeight);
-				finalWidth = `${heightValue * finalRatio}rem`;
-			}
-
-			computedWidth = finalWidth;
-			computedHeight = finalHeight;
-
-			console.log(`ResponsiveImage: width=${finalWidth}, height=${finalHeight}, ratio=${finalRatio}`);
-		};
-
-		img.src = src;
-	});
+	let imageFailed = $state(false);
+	const cssAspectRatio = $derived(aspectRatio.replace(':', ' / '));
 </script>
 
 <div
 	class={`image-container relative overflow-hidden rounded-lg ${!transparent ? 'bg-surface-400' : ''} ${loading ? 'animate-pulse' : ''} ${hoverEffect ? 'hover-effect' : ''}`}
-	style={`width: ${computedWidth}; height: ${computedHeight};`}
-	tabindex="-1"
-	bind:this={element}
+	style={`width: ${width || '100%'}; ${height ? `height: ${height};` : ''} ${cssAspectRatio ? `aspect-ratio: ${cssAspectRatio};` : ''}`}
 >
-	<div
-		class="image-content"
-		style={`background-image: ${loading ? 'none' : `url(${src})`}; width: 100%; height: 100%;`}
-	></div>
-	<div class="aspect-ratio-box" style="width: 100%; padding-top: ${paddingTop}%;"></div>
+	{#if !loading && !imageFailed}
+		<img class="h-full w-full object-cover" {src} {alt} onerror={() => (imageFailed = true)} />
+	{/if}
 </div>
 
 <style>
-	.image-container,
-	.image-content {
-		background-size: cover;
-		background-position: center;
+	.image-container {
 		transition:
 			transform 0.3s ease,
 			box-shadow 0.3s ease;
 		transform: scale(1);
 	}
-	.image-container.hover-effect,
-	.image-content-hover-effect {
+	.image-container.hover-effect {
 		box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 	}
-
-	.aspect-ratio-box:empty {
-		display: block;
-	}
-
 	.image-container.hover-effect:hover,
 	.image-container.hover-effect:active,
 	.image-container.hover-effect:focus {

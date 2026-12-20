@@ -24,72 +24,91 @@
 		return clientId;
 	}
 
-	onMount(async () => {
+	async function initLightbox() {
 		const [{ default: GLightbox }] = await Promise.all([
 			import('glightbox'),
 			import('glightbox/dist/css/glightbox.min.css')
 		]);
 
+		// add lightbox + alt text captions to images
+		await tick();
+		const articleEl = document.querySelector('article.prose');
+		if (!articleEl) return;
+
+		const imgs = Array.from(articleEl.querySelectorAll('img')) as HTMLImageElement[];
+		imgs.forEach((img) => {
+			if (img.closest('figure')) return; // already wrapped
+			const parent = img.parentElement;
+			const alt = img.getAttribute('alt') || '';
+
+			// wrap image in lightbox anchor
+			const lightboxLink = document.createElement('a');
+			lightboxLink.href = img.src;
+			lightboxLink.className = 'glightbox';
+			lightboxLink.setAttribute('data-glightbox', `title: ${alt}`);
+			img.parentNode?.insertBefore(lightboxLink, img);
+			lightboxLink.appendChild(img);
+
+			// caption
+			const nodeToWrap = parent && parent.tagName.toLowerCase() === 'a' ? parent : lightboxLink;
+			const figure = document.createElement('figure');
+			figure.className = 'prose-image-figure';
+			const caption = document.createElement('figcaption');
+			caption.className = 'prose-image-caption';
+			caption.textContent = alt;
+			nodeToWrap.parentNode?.insertBefore(figure, nodeToWrap);
+			figure.appendChild(nodeToWrap);
+			if (alt) figure.appendChild(caption);
+		});
+
+		lightbox = GLightbox({
+			touchNavigation: true,
+			loop: true,
+			zoomable: false,
+			draggable: false,
+			selector: '.glightbox',
+			skin: 'dark',
+			openEffect: 'fade',
+			closeEffect: 'fade',
+			slideEffect: 'fade',
+			moreLength: 0
+		});
+	}
+
+	async function loadViewCount() {
+		try {
+			const res = await fetch(`/api/views/${encodeURIComponent(data.post.slug)}`);
+			if (!res.ok) return;
+			const { count } = await res.json();
+			if (typeof count === 'number' && viewCount === null) viewCount = count;
+		} catch (err) {
+			console.error(`error fetching view count: ${err}`);
+		}
+	}
+
+	async function trackView() {
 		// only count view after a short delay to filter out bounces
 		await new Promise((resolve) => setTimeout(resolve, 2500));
 
 		try {
 			const clientId = getClientId();
-			const res = await fetch(`/api/views/${data.post.slug}`, {
+			const res = await fetch(`/api/views/${encodeURIComponent(data.post.slug)}`, {
 				method: 'POST',
 				headers: { 'Content-Type': 'application/json' },
 				body: JSON.stringify({ clientId })
 			});
 			if (!res.ok) return;
 			const { count } = await res.json();
-			viewCount = count; // will be formatted as "-" with formatCount if null
+			if (typeof count === 'number') viewCount = count;
 		} catch (err) {
 			console.error(`error incrementing view count: ${err}`);
 		}
+	}
 
-		// add lightbox + alt text captions to images
-		await tick();
-		const articleEl = document.querySelector('article.prose');
-		if (articleEl) {
-			const imgs = Array.from(articleEl.querySelectorAll('img')) as HTMLImageElement[];
-			imgs.forEach((img) => {
-				if (img.closest('figure')) return; // already wrapped
-				const parent = img.parentElement;
-				const alt = img.getAttribute('alt') || '';
-
-				// wrap image in lightbox anchor
-				const lightboxLink = document.createElement('a');
-				lightboxLink.href = img.src;
-				lightboxLink.className = 'glightbox';
-				lightboxLink.setAttribute('data-glightbox', `title: ${alt}`);
-				img.parentNode?.insertBefore(lightboxLink, img);
-				lightboxLink.appendChild(img);
-
-				// caption
-				const nodeToWrap = parent && parent.tagName.toLowerCase() === 'a' ? parent : lightboxLink;
-				const figure = document.createElement('figure');
-				figure.className = 'prose-image-figure';
-				const caption = document.createElement('figcaption');
-				caption.className = 'prose-image-caption';
-				caption.textContent = alt;
-				nodeToWrap.parentNode?.insertBefore(figure, nodeToWrap);
-				figure.appendChild(nodeToWrap);
-				if (alt) figure.appendChild(caption);
-			});
-
-			lightbox = GLightbox({
-				touchNavigation: true,
-				loop: true,
-				zoomable: false,
-				draggable: false,
-				selector: '.glightbox',
-				skin: 'dark',
-				openEffect: 'fade',
-				closeEffect: 'fade',
-				slideEffect: 'fade',
-				moreLength: 0
-			});
-		}
+	onMount(() => {
+		initLightbox();
+		loadViewCount();
+		trackView();
 	});
 
 	onDestroy(() => {

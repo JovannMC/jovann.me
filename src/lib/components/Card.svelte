@@ -20,38 +20,34 @@
 		href = '',
 		fit = 'cover',
 		fitPadding = 'p-12',
-		loading = $bindable(false)
+		loading = false
 	}: Props = $props();
+
+	let imageFailed = $state(false);
 </script>
 
 <CardWrapper {href}>
-	{#if loading}
-		<header>
+	<header>
+		{#if loading || imageFailed}
 			<div class="bg-surface-500 h-64"></div>
-		</header>
-	{/if}
-
-	{#if thumbnail}
-		<header>
+		{:else if thumbnail}
 			<img
 				src={thumbnail}
 				alt={title}
 				style="object-fit: {fit};"
 				class="h-64 w-full {fit === 'contain' ? `${fitPadding} bg-surface-500` : ''}"
-				onerror={() => (loading = true)}
+				onerror={() => (imageFailed = true)}
 			/>
-		</header>
-	{:else}
-		<header>
+		{:else}
 			<img
 				src="/images/jovannmc_white.png"
 				alt={title}
 				style="object-fit: contain;"
 				class="h-64 w-full {fitPadding} bg-surface-500"
-				onerror={() => (loading = true)}
+				onerror={() => (imageFailed = true)}
 			/>
-		</header>
-	{/if}
+		{/if}
+	</header>
 
 	<div class="flex flex-col p-4">
 		<h3 class="mb-4 text-xl font-bold">{title}</h3>
