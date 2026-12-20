@@ -58,18 +58,7 @@
 		<p class="text-surface-200 text-wrap">{description}</p>
 	</div>
 
-	<footer class="card-footer">
-		<p class="text-surface-300 text-sm">{footer}</p>
+	<footer class="pb-4 pl-4">
+		<p class="text-surface-300 m-0 text-sm">{footer}</p>
 	</footer>
 </CardWrapper>
-
-<style>
-	@reference "../../app.css";
-	.card-footer {
-		@apply pb-4 pl-4;
-	}
-
-	.card-footer p {
-		margin: 0;
-	}
-</style>

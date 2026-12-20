@@ -1,7 +1,7 @@
 <script lang="ts">
 	import Container from '#lib/components/Container.svelte';
 	import Seo from '#lib/components/Seo.svelte';
-	import { formatCount } from '#lib/utils/posts.js';
+	import { formatCount } from '#lib/utils/posts.ts';
 	import { onDestroy, onMount, tick } from 'svelte';
 
 	let { data } = $props();

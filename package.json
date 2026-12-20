@@ -52,7 +52,7 @@
 		"esbuild",
 		"typeit"
 	],
-	"packageManager": "npm@10.9.0",
+	"packageManager": "npm@11.19.1",
 	"imports": {
 		"#lib": "./src/lib/index.js",
 		"#lib/*": "./src/lib/*"
