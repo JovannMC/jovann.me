@@ -33,7 +33,7 @@
 		"prettier-plugin-svelte": "^4.2.0",
 		"prettier-plugin-tailwindcss": "^0.8.1",
 		"shiki": "^4.6.1",
-		"svelte": "^5.61.1",
+		"svelte": "^5.63.0",
 		"svelte-check": "^4.8.1",
 		"tailwindcss": "^4.3.5",
 		"typescript": "^6.0.3",
@@ -42,7 +42,7 @@
 	},
 	"dependencies": {
 		"@splidejs/svelte-splide": "^0.2.9",
-		"better-sqlite3": "^12.4.1",
+		"better-sqlite3": "^13.2.0",
 		"glightbox": "^3.3.1",
 		"typeit": "^8.8.7"
 	},
@@ -56,5 +56,9 @@
 	"imports": {
 		"#lib": "./src/lib/index.js",
 		"#lib/*": "./src/lib/*"
+	},
+	"allowScripts": {
+		"typeit@8.8.7": true,
+		"better-sqlite3@13.2.0": true
 	}
 }

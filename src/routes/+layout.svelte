@@ -113,7 +113,7 @@
 	</header>
 
 	<!-- Hamburger menu contents -->
-	<div class="md:hidden" class:open={menuOpen}>
+	<div class={`md:hidden ${menuOpen ? 'open' : ''}`}>
 		{#if menuOpen}
 			<div id="mobile-menu" transition:slide={{ duration: 300 }} class="fixed top-(--navbar-height) left-0 z-40 w-full">
 				<div class="bg-surface-900 flex flex-col items-center justify-center gap-1 px-4 py-2 shadow-lg">
