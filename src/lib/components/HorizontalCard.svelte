@@ -20,7 +20,14 @@
 		<div class="thumbnail bg-surface-500 flex h-16 min-w-24 items-center justify-center"></div>
 	{:else if thumbnail}
 		<div class="thumbnail bg-surface-500 flex min-w-24 items-center justify-center">
-			<img src={thumbnail} alt={title} class="h-16 w-16 object-contain" onerror={() => (imageFailed = true)} />
+			<img
+				src={thumbnail}
+				alt={title}
+				loading="lazy"
+				decoding="async"
+				class="h-16 w-16 object-contain"
+				onerror={() => (imageFailed = true)}
+			/>
 		</div>
 	{/if}
 

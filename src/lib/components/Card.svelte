@@ -34,6 +34,8 @@
 			<img
 				src={thumbnail}
 				alt={title}
+				loading="lazy"
+				decoding="async"
 				style="object-fit: {fit};"
 				class="h-64 w-full {fit === 'contain' ? `${fitPadding} bg-surface-500` : ''}"
 				onerror={() => (imageFailed = true)}
@@ -42,6 +44,8 @@
 			<img
 				src="/images/jovannmc_white.png"
 				alt={title}
+				loading="lazy"
+				decoding="async"
 				style="object-fit: contain;"
 				class="h-64 w-full {fitPadding} bg-surface-500"
 				onerror={() => (imageFailed = true)}
