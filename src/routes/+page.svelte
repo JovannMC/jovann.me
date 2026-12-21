@@ -9,6 +9,7 @@
 	import Card from '#lib/components/Card.svelte';
 	import Container from '#lib/components/Container.svelte';
 	import ResponsiveImage from '#lib/components/ResponsiveImage.svelte';
+	import { featuredProjects as projects, videos } from '#lib/data/projects.ts';
 	import { splideOptions as options } from '#lib/utils/splide.ts';
 
 	const date = new Date();
@@ -47,149 +48,6 @@
 
 		typeItInstance.go();
 	});
-
-	const projects = [
-		{
-			title: 'SlimeTora',
-			description: 'A program that connects all HaritoraX trackers to the SlimeVR server.',
-			footer: 'Electron/Bulma/TS',
-			thumbnail: '/images/projects/slimetora_icon.webp',
-			href: 'https://github.com/OCSYT/SlimeTora'
-		},
-		{
-			title: 'VERT.sh',
-			description: 'The next-generation file converter. Open source, fully local* and free forever.',
-			footer: 'SvelteKit/TS/WASM',
-			thumbnail: '/images/projects/vert.webp',
-			href: 'https://vert.sh',
-			fit: 'cover'
-		},
-		{
-			title: 'SlimeVR Team Page',
-			description: 'Affordable, comfortable, wireless full-body tracking for VR - made the Team page!',
-			footer: 'SolidJS/TS',
-			thumbnail: '/images/projects/slimevr-team.webp',
-			href: 'https://slimevr.dev/team',
-			fit: 'cover'
-		},
-		{
-			title: 'silence-remover',
-			description: 'A Python script to remove silence from the beginning and end of audio files.',
-			footer: 'Python',
-			href: 'https://github.com/JovannMC/silence-remover'
-		},
-		// {
-		// 	title: 'Mastodon',
-		// 	description: 'The Mastodon instance with the funny domain - @username@femboyfurry.net',
-		// 	footer: 'Active',
-		// 	thumbnail: '/images/socials/mastodon.svg',
-		// 	href: 'https://mastodon.femboyfurry.net',
-		// 	fit: 'contain',
-		// 	fitPadding: 'p-12'
-		// },
-		{
-			title: 'Salad Simulator',
-			description: 'A (bad) game based off the program that earns you money, Salad.',
-			footer: 'Unity/C#',
-			thumbnail: '/images/projects/salad-simulator.webp',
-			href: 'https://github.com/JovannMC/salad-simulator',
-			fit: 'cover',
-			fitPadding: 'p-12'
-		},
-		// {
-		// 	title: 'Silly Creative Collective',
-		// 	description: 'Soon to host many projects and services, SCC is ran by a group of friends!',
-		// 	footer: 'In development',
-		// 	thumbnail: '/images/projects/scc_logo.webp',
-		// 	fit: 'contain'
-		// },
-		// {
-		// 	title: 'femboyfurry.net',
-		// 	description: 'My previous website - more of a joke. Most of my self-hosted projects will be hosted here.',
-		// 	footer: 'Bulma/JS',
-		// 	thumbnail: '/images/projects/femboyfurry-net.webp',
-		// 	href: 'https://femboyfurry.net',
-		// 	fit: 'cover'
-		// },
-		{
-			title: 'MentionChat',
-			description: 'A simple plugin to mention other players in chat.',
-			footer: 'Spigot/Java',
-			thumbnail: '/images/projects/mentionchat.png',
-			href: 'https://www.spigotmc.org/resources/mentionchat-mention-other-players-in-chat-1-8-1-20-4.111656/',
-			fit: 'contain',
-			fitPadding: 'p-2'
-		}
-	];
-
-	const videos = [
-		{
-			title: "i'm back again.. with a 24 hour stream!",
-			description: "surprise! i'm back again, returning with a 24+ hour live stream challenge!",
-			footer: 'April 4, 2025',
-			thumbnail: '/images/videos/24_hour_stream.webp',
-			href: 'https://www.youtube.com/watch?v=t8WeSwSCzZ0'
-		},
-		{
-			title: 'finding insecure vnc sessions w/ VNC Resolver',
-			description: "I take a look at ComputerNewb's VNC Resolver project and find.. concerning VNC sessions.",
-			footer: 'May 23, 2024',
-			thumbnail: '/images/videos/insecure_vnc_sessions.webp',
-			href: 'https://www.youtube.com/watch?v=1KzjaRx9rWA'
-		},
-		{
-			title: 'playing tf2.. with a drawing tablet? (NO KB/MOUSE)',
-			description: "TF2 is a fun game, let's play it entirely on a drawing tablet. No keyboard or mouse allowed.",
-			footer: 'September 14, 2023',
-			thumbnail: '/images/videos/tf2_with_drawing_tablet.webp',
-			href: 'https://www.youtube.com/watch?v=4gKv2x5-lMg'
-		},
-		{
-			title: 'a cheaper FBT solution for PCVR and Quest users! | HaritoraX Wireless',
-			description: 'I unbox the HaritoraX Wireless from Shiftall, a cheaper VR full body tracking kit using IMUs!',
-			footer: 'January 26, 2024',
-			thumbnail: '/images/videos/haritorax_wireless_unboxing.webp',
-			href: 'https://www.youtube.com/watch?v=Ta7ZFd_VPDU'
-		},
-		{
-			title: "what's a resonite ft. @AnnoyingRains | Resonite #1",
-			description:
-				"time for a social VR game that's not VRChat! i get introduced to Resonite by Resonite mentor and friend, AnnoyingRains.",
-			footer: 'February 20, 2024',
-			thumbnail: '/images/videos/whats_a_resonite.webp',
-			href: 'https://www.youtube.com/watch?v=MZAYtfQpwFY'
-		},
-		{
-			title: 'trolling apple with trollstore 2.0',
-			description: 'trollstore 2.0 is out, and supports even more iOS versions thanks to a new exploit with CoreTrust!',
-			footer: 'December 27, 2023',
-			thumbnail: '/images/videos/trolling_apple_with_trollstore.webp',
-			href: 'https://www.youtube.com/watch?v=_DCEyP5Qqdk'
-		},
-		{
-			title: 'booting into an old IDE HDD w/ IDE to SATA adapter & VMs',
-			description:
-				"a year ago, i found an old windows xp laptop. i just got an IDE to SATA adapter, so let's try to get it working!",
-			footer: 'September 26, 2023',
-			thumbnail: '/images/videos/windows_xp_ide_hdd.webp',
-			href: 'https://www.youtube.com/watch?v=9ON_-wmOfHk'
-		},
-		{
-			title: 'fortnite.. with a drawing tablet? (NO KB/MOUSE) | Fortnite OG',
-			description:
-				'time to play another game with a drawing tablet - Fortnite! No KB or mouse, just the drawing tablet.',
-			footer: 'November 24, 2023',
-			thumbnail: '/images/videos/fortnite_with_drawing_tablet.webp',
-			href: 'https://www.youtube.com/watch?v=4MTo6PDZhSo'
-		},
-		{
-			title: 'exploring my old roblox games',
-			description: 'let\'s explore some of my "good" roblox games from when i joined roblox - early 2016!',
-			footer: 'October 13, 2023',
-			thumbnail: '/images/videos/old_roblox_games.webp',
-			href: 'https://www.youtube.com/watch?v=kab5UHNQy_8'
-		}
-	];
 </script>
 
 <Seo title="Home" keywords="JovannMC, personal website, portfolio, software developer, content creator, programming" />
@@ -255,10 +113,9 @@
 					title={project.title}
 					description={project.description}
 					footer={project.footer}
-					thumbnail={project.thumbnail ?? ''}
-					href={project.href ?? ''}
-					fit={project.fit}
-					fitPadding={project.fitPadding}
+					thumbnail={project.thumbnail}
+					href={project.href}
+					thumbnailClass={project.thumbnailClass}
 				/>
 			</SplideSlide>
 		{/each}

@@ -13,11 +13,6 @@
 		},
 		{ name: 'Twitter', src: '/images/socials/twitter.svg', href: 'https://twitter.com/JovannMC' },
 		{
-			name: 'Mastodon',
-			src: '/images/socials/mastodon.svg',
-			href: 'https://mastodon.femboyfurry.net/@JovannMC'
-		},
-		{
 			name: 'Bluesky',
 			src: '/images/socials/bluesky.svg',
 			href: 'https://bsky.app/profile/femboyfurry.net'
@@ -38,8 +33,12 @@
 		<div class="flex flex-col items-center justify-around space-y-4 lg:flex-row lg:space-y-0">
 			<!-- Logo and message -->
 			<div class="flex-1 px-2 text-center lg:ml-4 lg:text-left">
-				<img src="/images/jovannmc_white.png" alt="Logo" class="mx-auto mb-4 hidden h-10 lg:mx-0 sm:block" />
-				<img src="/images/jovannmc_white_wordmark.png" alt="Logo" class="mx-auto mb-4 block max-h-10 lg:mx-0 sm:hidden" />
+				<img src="/images/jovannmc_white.png" alt="Logo" class="mx-auto mb-4 hidden h-10 sm:block lg:mx-0" />
+				<img
+					src="/images/jovannmc_white_wordmark.png"
+					alt="Logo"
+					class="mx-auto mb-4 block max-h-10 sm:hidden lg:mx-0"
+				/>
 				<p class="mx-auto w-full lg:mx-0 lg:w-9/12">
 					Hey, thanks for scrolling to the end of the page. The site is <a
 						href="https://github.com/JovannMC/jovann.me"
@@ -103,7 +102,7 @@
 			</div>
 		</div>
 
-		<div class="mt-4 flex items-center justify-between border-t border-gray-700 pt-4 text-xs lg:text-sm">
+		<div class="mt-4 flex items-center justify-between border-t border-surface-600 pt-4 text-xs lg:text-sm">
 			<p class="w-2/4 text-left lg:w-auto">© 2025 JovannMC. All rights reserved. All wrongs not reserved.</p>
 			<p class="w-3/4 text-right lg:w-auto">
 				This site is under <br class="lg:hidden" />the
