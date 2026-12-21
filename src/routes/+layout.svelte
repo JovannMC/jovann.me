@@ -76,13 +76,12 @@
 
 <div class="main flex min-h-screen flex-col">
 	<header class="bg-surface-900 fixed top-0 right-0 left-0 z-50 shadow-lg">
-		<!-- App Bar -->
 		<div class="flex flex-col gap-4 p-4">
-			<div class="flex items-center justify-between gap-4">
-				<nav class="flex items-center gap-4">
+			<div class="flex items-center justify-between">
+				<nav class="flex items-center gap-4 sm:gap-0">
 					<!-- Hamburger menu -->
 					<button
-						class="mr-4 h-8 w-8 cursor-pointer md:hidden"
+						class="h-8 w-8 cursor-pointer sm:hidden"
 						onclick={toggleMenu}
 						aria-label="Navigation bar menu"
 						aria-expanded={menuOpen}
@@ -93,9 +92,16 @@
 						</svg>
 					</button>
 					<!-- Wordmark -->
-					<a href="/"><img class="h-9" src="/images/jovannmc_white_wordmark.png" alt="JovannMC wordmark logo" /></a>
+					<a href="/">
+						<!-- pc logo -->
+						<img class="block h-9 sm:hidden" src="/images/jovannmc_white.png" alt="JovannMC wordmark logo" />
+					</a>
+					<a href="/">
+						<!--  mobile logo -->
+						<img class="hidden h-9 sm:block" src="/images/jovannmc_white_wordmark.png" alt="JovannMC logo" />
+					</a>
 				</nav>
-				<nav class="hidden items-center gap-8 md:flex">
+				<nav class="hidden items-center gap-8 sm:flex">
 					{#each items as item (item.name)}
 						<a
 							href={item.url}

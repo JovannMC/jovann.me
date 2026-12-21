@@ -232,7 +232,7 @@
 	</p>
 	<div class="flex flex-col items-center justify-center lg:flex-row lg:gap-16">
 		<ResponsiveImage src="/images/jovann_hi.webp" width="22.25rem" aspectRatio="1:1" transparent={true} />
-		<div class="mt-6 text-center lg:mt-0 lg:text-left">
+		<div class="mt-6 text-center lg:mt-0 lg:w-md lg:text-left xl:w-136">
 			<ul class="flex list-inside list-disc flex-col gap-y-3 text-xl">
 				<li>{age} years of life (via Earth)</li>
 				<li>Content creation (video editing + bad thumbnails)</li>

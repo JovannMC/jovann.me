@@ -38,7 +38,8 @@
 		<div class="flex flex-col items-center justify-around space-y-4 lg:flex-row lg:space-y-0">
 			<!-- Logo and message -->
 			<div class="flex-1 px-2 text-center lg:ml-4 lg:text-left">
-				<img src="/images/jovannmc_white.png" alt="Logo" class="mx-auto mb-4 h-10 lg:mx-0" />
+				<img src="/images/jovannmc_white.png" alt="Logo" class="mx-auto mb-4 hidden h-10 lg:mx-0 sm:block" />
+				<img src="/images/jovannmc_white_wordmark.png" alt="Logo" class="mx-auto mb-4 block max-h-10 lg:mx-0 sm:hidden" />
 				<p class="mx-auto w-full lg:mx-0 lg:w-9/12">
 					Hey, thanks for scrolling to the end of the page. The site is <a
 						href="https://github.com/JovannMC/jovann.me"

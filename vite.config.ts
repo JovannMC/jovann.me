@@ -18,7 +18,8 @@ const shikiHighlighter = (code: string, { lang, inline }: { lang: string; inline
 	if (inline) return null;
 	return highlighter.codeToHtml(code, {
 		lang: lang || 'text',
-		theme: 'github-dark'
+		theme: 'github-dark',
+		tabindex: false
 	});
 };
 
