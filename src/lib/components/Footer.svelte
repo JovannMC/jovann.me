@@ -1,4 +1,6 @@
 <script lang="ts">
+	const currentYear = new Date().getFullYear();
+
 	const socialLinks = [
 		{ name: 'Email', src: '/images/socials/email.svg', href: 'mailto:hello@jovann.me' },
 		{
@@ -103,7 +105,7 @@
 		</div>
 
 		<div class="mt-4 flex items-center justify-between border-t border-surface-600 pt-4 text-xs lg:text-sm">
-			<p class="w-2/4 text-left lg:w-auto">© 2025 JovannMC. All rights reserved. All wrongs not reserved.</p>
+			<p class="w-2/4 text-left lg:w-auto">© {currentYear} JovannMC. All rights reserved. All wrongs not reserved.</p>
 			<p class="w-3/4 text-right lg:w-auto">
 				This site is under <br class="lg:hidden" />the
 				<a href="https://opensource.org/license/MIT" class="text-blue-400">MIT License</a>.
